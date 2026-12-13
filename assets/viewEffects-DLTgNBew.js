@@ -1,0 +1,1 @@
+const o=720,c=1280,l=465,n=t=>Math.max(0,Math.min(1,t));function e(t,s){const a=n(t);return{color:15464174,width:1.05+a*.3,alpha:.36+a*.28,sag:1.5+(1-a)**2*40,jitter:Math.sin(s*62)*a**2*2.1}}function i(t,s,a){return{x:(t.x+1)*s*.5,y:t.y*a}}export{c as L,l as W,o as a,n as c,e as l,i as t};

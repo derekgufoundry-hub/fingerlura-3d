@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#143337" />
+    <link rel="icon" href="data:," />
+    <title>指尖路亚 | Finger Lura</title>
+    <script type="module" crossorigin src="./assets/index-C9lsJwDh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-1MrMbL44.css">
+  </head>
+  <body>
+    <main id="lake" aria-label="指尖路亚钓场">
+      <div id="scene"></div>
+      <header aria-live="polite">
+        <strong id="ready">正在加载钓场</strong>
+        <span id="motion"></span>
+        <button type="button" id="spike-toggle" aria-controls="spike" aria-expanded="false">体感实验室</button>
+      </header>
+      <section class="lake-title">
+        <h1>指尖路亚</h1>
+        <p>轻点水面，选择抛投落点</p>
+      </section>
+      <section id="spike" aria-label="体感实验室（P0 Spike）" hidden>
+        <div class="spike-line"><h2>体感实验室 <small>P0 Spike</small></h2><a class="back-to-game" href="./">返回主游戏</a></div>
+        <time id="sensor-metrics"></time>
+        <div id="sensor-states" aria-label="识别阶段"></div>
+        <canvas id="waveform" width="620" height="112" aria-label="线性加速度和角速度的三轴波形"></canvas>
+        <div class="wave-legend"><span>线性加速度 · m/s²</span><span>角速度 · °/s</span><span><b>X</b> <b>Y</b> <b>Z</b></span></div>
+        <div class="spike-line actions">
+          <button type="button" id="collect">启用采集</button>
+          <label>动作 <select id="cast-label"></select></label>
+          <button type="button" id="simulate">模拟注入</button>
+        </div>
+        <p id="sensor-hint">切到后台会自动暂停并重置动作。</p>
+        <details>
+          <summary>动作采样与导出</summary>
+          <p id="progress"></p>
+          <label>设备 <input id="device-label" type="text" maxlength="60" placeholder="例如 iPhone 15"></label>
+          <div class="spike-line actions">
+            <button type="button" id="record">开始录制</button>
+            <button type="button" id="download" disabled>下载 JSON</button>
+            <button type="button" id="copy" disabled>复制 JSON</button>
+          </div>
+          <p id="record-hint" aria-live="polite">每次录一个动作。开始前先稳住手机，动作后停稳再结束。</p>
+          <textarea id="copy-fallback" rows="3" readonly aria-label="录波 JSON" hidden></textarea>
+        </details>
+        <details>
+          <summary>Debug 热调参</summary>
+          <div id="sensor-settings"></div>
+          <button type="button" id="reset-config">恢复默认</button>
+        </details>
+      </section>
+      <output id="cast-result" aria-live="polite"></output>
+      <footer>
+        <button type="button" id="touch-cast">触屏滑抛（对照）<small>按住握竿区，向上滑后松手</small></button>
+        <button type="button" id="enable" hidden>启用体感</button>
+      </footer>
+    </main>
+  </body>
+</html>
