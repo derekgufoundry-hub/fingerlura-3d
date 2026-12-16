@@ -1,1 +1,0 @@
-import{extensions as i,AccessibilitySystem as t,Container as e,accessibilityTarget as m,DOMPipe as n,EventSystem as r,FederatedContainer as a}from"./lib-mYHD8tM8.js";import"./webworkerAll-DL7C9ph3.js";import"./index-DWKcWDcK.js";import"./three-vendor-CKP6uT-B.js";i.add(t);i.mixin(e,m);i.add(n);i.add(r);i.mixin(e,a);
