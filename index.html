@@ -6,10 +6,38 @@
     <meta name="theme-color" content="#143337" />
     <link rel="icon" href="data:," />
     <title>指尖路亚 | Finger Lura</title>
-    <script type="module" crossorigin src="./assets/index-Cd6fYbij.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1MrMbL44.css">
+    <script type="module" crossorigin src="./assets/index-DWKcWDcK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-vendor-CKP6uT-B.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B83L-Vgf.css">
   </head>
   <body>
+    <div id="boot-loader">
+      <span aria-hidden="true"></span>
+      <strong>指尖路亚</strong>
+      <p role="status">正在进入 3D 钓场…</p>
+      <button type="button" hidden>刷新重试</button>
+    </div>
+    <script>
+      (() => {
+        const loader = document.getElementById('boot-loader');
+        if (new URLSearchParams(location.search).get('mode') === 'spike') {
+          document.documentElement.classList.add('spike-mode');
+          loader.remove();
+          return;
+        }
+        const retry = loader.querySelector('button');
+        retry.onclick = () => location.reload();
+        const timer = setTimeout(() => {
+          loader.querySelector('p').textContent = '网络较慢，仍在加载 3D 资源…';
+          retry.hidden = false;
+        }, 12000);
+        window.addEventListener('lake-mounted', () => {
+          clearTimeout(timer);
+          loader.classList.add('leaving');
+          setTimeout(() => loader.remove(), 300);
+        }, { once: true });
+      })();
+    </script>
     <main id="lake" aria-label="指尖路亚钓场">
       <div id="scene"></div>
       <header aria-live="polite">
